@@ -199,6 +199,51 @@
           "modalities": { "input": ["text", "image"], "output": ["text"] },
           "release_date": "2026-09-01",
           "limit": { "context": 64000, "output": 8192 }
+        },
+        "gpt-6.1-sol-preview": {
+          "name": "GPT-6.1 Sol (aigw — frontier, 922k context, vision)",
+          "tool_call": true,
+          "temperature": false,
+          "reasoning": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 922000, "output": 128000 }
+        },
+        "gpt-6-sol-preview": {
+          "name": "GPT-6 Sol (aigw — 922k context, vision)",
+          "tool_call": true,
+          "temperature": false,
+          "reasoning": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 922000, "output": 128000 }
+        },
+        "gpt-6-luna-preview": {
+          "name": "GPT-6 Luna (aigw — 922k context, vision)",
+          "tool_call": true,
+          "temperature": false,
+          "reasoning": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 922000, "output": 128000 }
+        },
+        "glm-5.3-flash-int4": {
+          "name": "GLM-5.3 Flash int4 (aigw, CERN self-hosted — vision; retrieval ok, agentic runs untested)",
+          "tool_call": true,
+          "temperature": true,
+          "reasoning": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 917504, "output": 131072 }
+        },
+        "qwen3.8-flash-next-int4": {
+          "name": "Qwen 3.8 Flash Next int4 (aigw, CERN self-hosted — vision; retrieval ok, agentic runs untested)",
+          "tool_call": true,
+          "temperature": true,
+          "reasoning": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 196608, "output": 65536 }
         }
       }
     },

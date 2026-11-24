@@ -92,14 +92,15 @@ hosted ones) bring your own key. Switch model per-session with
 
 | Provider | Model(s) | Key | Notes |
 |---|---|---|---|
-| `aigw` **(default)** | `aigw/qwen3.8-27b-fp16` (64k context, CERN-hosted, free); `aigw/gpt-5.6-{sol,terra,luna}-preview` (OpenAI via the gateway, 922k context, metered); also `aigw/gpt-oss-20b`, `aigw/hf-qwen3-32b-awq` (cannot drive the agent) | `AIGW_API_KEY` | CERN AI Gateway. Per-user key for the `cms-combine-agent` team — join the e-group first (see above); data stays in CERN's governed gateway. The default model reads images (plots, screenshots). |
+| `aigw` **(default)** | `aigw/qwen3.8-27b-fp16` (64k context, CERN-hosted, free); `aigw/gpt-5.6-{sol,terra,luna}-preview` and `aigw/gpt-6.1-sol-preview`, `aigw/gpt-6-{sol,luna}-preview` (OpenAI via the gateway, 922k context, metered); `aigw/glm-5.3-flash-int4`, `aigw/qwen3.8-flash-next-int4` (CERN-hosted, free; fine on docs questions, not yet tested on runs that execute Combine); also `aigw/gpt-oss-20b`, `aigw/hf-qwen3-32b-awq` (cannot drive the agent) | `AIGW_API_KEY` | CERN AI Gateway. Per-user key for the `cms-combine-agent` team — join the e-group first (see above); data stays in CERN's governed gateway. The default model reads images (plots, screenshots). |
 | `litellm` *(legacy)* | `litellm/gpt-5.5`, `litellm/gpt-4.1`, … | `LITELLM_API_KEY` | The old CERN LiteLLM gateway — **decommissioned**. Config left in place for now; expect requests to fail. |
 | `anthropic` | `anthropic/claude-sonnet-5`, `anthropic/claude-opus-4-8` | `ANTHROPIC_API_KEY` | Public Anthropic API, your own key. |
 | `nrp` | `nrp/qwen3`, `nrp/qwen3-small`, `nrp/kimi` | `NRP_API_KEY` | Free-for-researchers GPU gateway (National Research Platform / Nautilus). Get a token at the NRP LLM token page. Good open-model option without a CERN key. |
 | `cern-vm` | `cern-vm/qwen2.5-coder:7b` | none | **Self-hosted** Ollama on `Combine-bot.cern.ch`. No key at all — but see the warning below. |
 
-**Vision on aigw:** the default `aigw/qwen3.8-27b-fp16` and the three
-`gpt-5.6-*-preview` models read images. `gpt-oss-20b` and `hf-qwen3-32b-awq`
+**Vision on aigw:** the default `aigw/qwen3.8-27b-fp16`, the three
+`gpt-5.6-*-preview` models, the GPT-6 previews, `glm-5.3-flash-int4` and
+`qwen3.8-flash-next-int4` read images. `gpt-oss-20b` and `hf-qwen3-32b-awq`
 are text-only and declared so in the config, so opencode won't send them
 images.
 
@@ -108,7 +109,9 @@ Sol $5/M input, Terra $2.50/M, Luna $1/M (output 6x input; cached input is far
 cheaper). They are the same capability at three price points — 922k context,
 tool calls, vision, reasoning — so try Luna first. Access is per team on the
 gateway, so your key may not see them. They are reasoning models and reject any
-explicit `temperature`, hence `"temperature": false` in the config.
+explicit `temperature`, hence `"temperature": false` in the config. The
+GPT-6 previews (`gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna`) are metered and
+behave the same way; the gateway does not publish their prices.
 
 **⚠️ The `cern-vm` self-hosted model is *very* slow.** It runs on a
 CPU-only VM (no GPU), so a small 7B model generates only a few tokens
